@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Debounce Demo</title>
+</head>
+
+<body>
+    <h1>Search</h1>
+    <input id="search" placeholder="Type JavaScript" />
+    <p id="counter">API calls: 0</p>
+
+    <script>
+        const search = document.getElementById("search");
+        const counter = document.getElementById("counter");
+        let count = 0;
+
+        function makeAPICall(event) {
+            count++;
+            counter.textContent = "API calls: " + count;
+            console.log("Searching for:", event.target.value);
+        }
+
+        function debounce(fn, delay) {
+            let timer;
+            return function (...args) {
+                clearTimeout(timer);
+                timer = setTimeout(function () {
+                    fn(...args);
+                }, delay);
+            }
+        }
+
+        const debouncedSearch = debounce(makeAPICall, 500);
+
+        search.addEventListener("input", debouncedSearch);
+        // search.addEventListener("input", makeAPICall);
+    </script>
+</body>
+
+</html>
+
+
+
+
+<!-- type w -> debounce register -> wait for x ms -> debounce()
+type a -> debounce register -> wait for x ms -> debounce() //the previous debounce method that was registered for key
+"a" has now been cancelled.
+quickly type t -> debounce register -> wait for x ms -> debounce()
+c -> debounce for t will be cancelled -> debounce for c will be registred -> wait -> debounce
+h-> -->

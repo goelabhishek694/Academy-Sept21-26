@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Throttle Demo</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    .content {
+      min-height: 5000px;
+      padding: 40px;
+      background: linear-gradient(
+        to bottom,
+        #dbeafe,
+        #fef3c7,
+        #fce7f3
+      );
+    }
+    .counter-box {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      min-width: 260px;
+      padding: 16px 20px;
+      color: white;
+      background: #111827;
+      border-radius: 12px;
+      font-size: 18px;
+    }
+    .counter-box p {
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="content">
+    <h1>Throttle Demo</h1>
+    <p>Scroll the page and observe the counters.</p>
+  </main>
+  <aside class="counter-box">
+    <p>
+      Raw scroll events:
+      <span id="raw-counter">0</span>
+    </p>
+    <p>
+      Throttled calls:
+      <span id="throttled-counter">0</span>
+    </p>
+    <p>
+      Processed position:
+      <span id="position">0</span>px
+    </p>
+  </aside>
+
+  <script>
+    const rawCounter = document.getElementById("raw-counter");
+    let rawCount = 0;
+    window.addEventListener("scroll", function () {
+      rawCount++;
+      rawCounter.textContent = rawCount;
+    });
+
+    function throttle(fn, limit){
+    let isWaiting = false;
+    return function(...args){
+        if(isWaiting){
+            return;
+        }
+        isWaiting = true;
+        setTimeout(() => {
+            isWaiting = false;
+        }, limit);
+        fn(...args);
+    }
+}
+
+function updateScrollPosition(){
+    const position = document.getElementById("position");
+    position.textContent = Math.round(window.scrollY);
+}
+
+const throttleScroll = throttle(updateScrollPosition, 2500);
+window.addEventListener("scroll", throttleScroll);
+
+let throttledCount = 0;
+function updateScrollPosition(){
+    throttledCount++;
+    document.getElementById("throttled-counter").textContent = throttledCount;
+    document.getElementById("position").textContent = Math.round(window.scrollY);
+}
+
+  </script>
+</body>
+</html>
