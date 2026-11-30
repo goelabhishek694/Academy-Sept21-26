@@ -1,0 +1,97 @@
+<!-- <img  src="photo.jpg"  loading="lazy"  width="900"  height="500"  alt="A mountain reflected in a lake"> -> 
+<img  src="photo.jpg"  loading="eager"  width="900"  height="500"  alt="A mountain reflected in a lake"> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Native Lazy Loading Demo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f4f4f4;
+    }
+    header {
+      padding: 50px 20px;
+      color: white;
+      background: #111827;
+    }
+    .spacer {
+      min-height: 3200px;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      font-size: 28px;
+      color: #64748b;
+    }
+    .image-section {
+      padding: 40px 20px;
+      background: white;
+    }
+    img {
+      display: block;
+      width: min(900px, 90%);
+      height: auto;
+      margin: 20px auto;
+      border-radius: 12px;
+      background: #dbeafe;
+    }
+    .status {
+      font-size: 18px;
+      color: #b91c1c;
+    }
+    .status.loaded {
+      color: #15803d;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Native Lazy Loading Demo</h1>
+    <p>Watch the Network panel, then scroll slowly.</p>
+  </header>
+  <section class="spacer">Image 1 is much farther down the page.</section>
+  <section class="image-section">
+    <p class="status">Image 1: not loaded yet</p>
+    <img
+      src="https://picsum.photos/900/500?random=11"
+      loading="lazy"
+      width="900"
+      height="500"
+      alt="Random demonstration image 1"
+    >
+  </section>
+  <section class="spacer">Continue towards Image 2.</section>
+  <section class="image-section">
+    <p class="status">Image 2: not loaded yet</p>
+    <img
+      src="https://picsum.photos/900/500?random=22"
+      loading="lazy"
+      width="900"
+      height="500"
+      alt="Random demonstration image 2"
+    >
+  </section>
+  <script>
+    const images = document.querySelectorAll("img");
+    images.forEach(function (image, index) {
+      image.addEventListener("load", function () {
+        const status = image.previousElementSibling;
+        status.textContent = `Image ${index + 1}: load completed`;
+        status.classList.add("loaded");
+      });
+      image.addEventListener("error", function () {
+        image.previousElementSibling.textContent =
+          `Image ${index + 1}: failed to load`;
+      });
+    });
+  </script>
+</body>
+</html>

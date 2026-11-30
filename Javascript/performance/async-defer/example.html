@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parser Blocking Demo</title>
+  <script>
+    const start = Date.now();
+    while (Date.now() - start < 10000) {
+      // Intentionally occupy the JavaScript main thread for 3 seconds.
+    }
+    console.log("Blocking script finished");
+  </script>
+</head>
+<body>
+    <h1>Welcome to My Website</h1>
+    <!-- since we are using async keyword , all the scripts would be dowloaded parallely , after downloading parsing pauses and execution of scripts start , order of script execution is not gauranteed. -->
+    <script src="app1.js" async></script>
+    <script src="app2.js" async></script>
+    <script src="app3.js" async></script>
+
+    <!-- in case of defer keyword , scripts are downloaded paralelly , after downloading parsing continues and execution of scripts start only after parsing has been finished, order of script execution is gauranteed  -->
+    <script src="app4.js" defer></script>
+    <script src="app5.js" defer></script>
+    <script src="app6.js" defer></script>
+  <p>The parser could not reach this content until the script finished.</p>
+
+</body>
+</html>
