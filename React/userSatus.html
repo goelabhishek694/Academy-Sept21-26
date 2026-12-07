@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Load React 19</title>
+</head>
+
+<body>
+    <div id="root"></div>
+    <script type="module">
+        import React from "https://esm.sh/react@19/?dev";
+        import { createRoot } from "https://esm.sh/react-dom@19/client?dev"
+        window.__setup = { React, createRoot };
+    </script>
+    <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+    <script type="text/babel" data-presets="react">
+        const { React, createRoot } = window.__setup;
+
+        function UserStatus({ name, isLoggedIn }) {
+            return (
+                <h2 style = {{color: isLoggedIn == "true" ? "green" : "red"}}>
+                    {isLoggedIn == "true" ? `Welcome ${name}` : "Please log in"}
+                </h2>
+            )
+        }
+
+        const root = createRoot(document.getElementById("root"));
+        root.render(
+            <div>
+                <UserStatus name="Rabinson" isLoggedIn="true" />
+                <UserStatus name="Annu" isLoggedIn="false" />
+            </div>
+        );
+    </script>
+</body>
+
+</html>

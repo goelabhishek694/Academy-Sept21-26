@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Load React 19</title>
+</head>
+
+<body>
+    <div id="root"></div>
+    <script type="module">
+        import React from "https://esm.sh/react@19/?dev";
+        import { createRoot } from "https://esm.sh/react-dom@19/client?dev"
+        window.__setup = { React, createRoot };
+    </script>
+    <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+    <script type="text/babel" data-presets="react">
+        const { React, createRoot } = window.__setup;
+
+        function EmployeeInfo({ name, role, experience }) {
+            const company = "TechCorp";
+            return (
+                <p>
+                    {name} works at {company} as a 
+                    {experience > "5" ? <strong> Senior </strong>: null}
+                    {role} with {experience} years of experience
+                </p>
+            )
+        }
+
+
+        const root = createRoot(document.getElementById("root"));
+        root.render(
+            <div>
+                <EmployeeInfo name="Rabinson" role="software engineer" experience="6" />
+                <EmployeeInfo name="Annu" role="software engineer" experience="2" />
+            </div>
+        );
+    </script>
+</body>
+
+</html>

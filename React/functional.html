@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Load React 19</title>
+</head>
+
+<body>
+    <div id="root"></div>
+    <script type="module">
+        import React from "https://esm.sh/react@19/?dev";
+        import { createRoot } from "https://esm.sh/react-dom@19/client?dev"
+        window.__setup = { React, createRoot };
+    </script>
+    <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+    <script type="text/babel" data-presets="react">
+        const { React, createRoot } = window.__setup;
+
+        //functional component
+        function Greeting({ name }) {
+            // console.log(props);
+
+            return (
+                <React.Fragment>
+                    <h1>Hello {name}</h1>
+                    <h1>How are you ?</h1>
+                </React.Fragment>
+            )
+        }
+         
+
+        const root = createRoot(document.getElementById("root"));
+        root.render(<Greeting name="React" />);
+    </script>
+</body>
+
+</html>
