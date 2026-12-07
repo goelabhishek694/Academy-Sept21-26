@@ -22,14 +22,21 @@
             const company = "TechCorp";
             return (
                 <p>
-                    {name} works at {company} as a 
-                    {experience > "5" ? <strong> Senior </strong>: null}
+                    {name} works at {company} as a
+                    {experience > "5" ? <strong> Senior </strong> : null}
                     {role} with {experience} years of experience
                 </p>
             )
         }
 
-
+        function Card() {
+            return (
+                <>
+                    <h2>Title</h2>
+                    <p>Description</p>
+                </>
+            );
+        }
         const root = createRoot(document.getElementById("root"));
         root.render(
             <div>
