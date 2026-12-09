@@ -38,3 +38,6 @@ statusMessage = "Active";
 }
 
 export default UserCard
+
+
+// JSX curly braces only accept expressions, not statements. An if is a statement - it doesn't produce a value - while a ternary is an expression that evaluates to one of its two branches. Since curly braces compile to function arguments, only expressions (which return a value) can be passed.
