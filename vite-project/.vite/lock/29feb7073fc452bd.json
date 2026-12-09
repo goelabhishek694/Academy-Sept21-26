@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "/Users/dbbindal/Academy-Sept21-26/vite-project",
+  "configFile": null,
+  "mode": "development",
+  "pid": 84411,
+  "startTime": "darwin:Wed Dec  9 16:09:26 2026",
+  "urls": {
+    "local": [
+      "http://localhost:5173/"
+    ],
+    "network": []
+  }
+}
