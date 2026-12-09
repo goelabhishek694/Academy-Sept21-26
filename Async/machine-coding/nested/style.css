@@ -10,7 +10,7 @@
   margin-right: 8px;
 }
 .reply-input {
-  display: block;
+  display: none;
   margin-top: 8px;
 }
 .replies-container {
