@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Nested Comments</h1>
+    <div class="add-comment">
+        <textarea id="comment-input" placeholder="Write a comment..."></textarea>
+        <button id="add-comment-btn">Add Comment</button>
+    </div>
+
+    <div id="comments-container">
+        <div class="comment">
+            <p class="comment-text">This is a sample comment</p>
+            <div class="comment-actions">
+                <button class="reply">Reply</button>
+                <button class="toggle">Show/Hide</button>
+            </div>
+            <div class="reply-input">
+                <textarea name="" id="" class="reply-textarea" placeholder="Write a reply..."></textarea>
+                <button class="toggle-btn">Submit Reply</button>
+            </div>
+            <div class="replies-container"></div>
+        </div>
+    </div>
+    <script src="./index.js"></script>
+</body>
+</html>
