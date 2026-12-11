@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Debounce Demo</title>
+</head>
+<body>
+  <h1>Search</h1>
+  <input id="search" placeholder="Type JavaScript" />
+  <p id="counter">API calls: 0</p>
+
+  <script>
+    const search = document.getElementById("search");
+    const counter = document.getElementById("counter");
+    let count = 0;
+
+    function makeAPICall(event) {
+      count++;
+      counter.textContent = "API calls: " + count;
+      console.log("Searching for:", event.target.value);
+    }
+
+    
+    function debounce(fn,delay){
+        let timer;
+        return function(...args){
+            clearTimeout(timer);
+            timer = setTimeout(function(){
+                fn(...args);
+            },delay)
+        }
+    }
+    
+    const debouncedSearch = debounce(makeAPICall, 200);
+    
+    search.addEventListener("input", debouncedSearch);
+    </script>
+</body>
+</html>
+
+<!-- Scenario	Why debounce fits
+Search suggestions	Only the latest settled query matters
+Username or email validation	Avoid validating every character immediately
+Auto-save	Save after the user pauses editing
+Resize recalculation	Recalculate once after resizing stops -->

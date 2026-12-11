@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Throttle Demo</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    .content {
+      min-height: 5000px;
+      padding: 40px;
+      background: linear-gradient(
+        to bottom,
+        #dbeafe,
+        #fef3c7,
+        #fce7f3
+      );
+    }
+    .counter-box {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      min-width: 260px;
+      padding: 16px 20px;
+      color: white;
+      background: #111827;
+      border-radius: 12px;
+      font-size: 18px;
+    }
+    .counter-box p {
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="content">
+    <h1>Throttle Demo</h1>
+    <p>Scroll the page and observe the counters.</p>
+  </main>
+  <aside class="counter-box">
+    <p>
+      Raw scroll events:
+      <span id="raw-counter">0</span>
+    </p>
+    <p>
+      Throttled calls:
+      <span id="throttled-counter">0</span>
+    </p>
+    <p>
+      Processed position:
+      <span id="position">0</span>px
+    </p>
+  </aside>
+
+  <script>
+    const rawCounter = document.getElementById("raw-counter");
+    let rawCount = 0;
+    window.addEventListener("scroll", function () {
+      rawCount++;
+      rawCounter.textContent = rawCount;
+    });
+
+    function throttle(fn, limit){
+        let isWaiting = false;
+        return function(...args){
+            if(isWaiting) return;
+            isWaiting = true;
+            setTimeout(function(){
+                isWaiting = false;
+            },limit);
+            fn(...args);
+        }
+    }
+
+    function updateScrollPosition(){
+        const position = document.getElementById("position");
+        position.textContent = Math.round(window.scrollY);
+
+        throttledCount++; 
+  document.getElementById("throttled-counter").textContent = throttledCount; 
+  document.getElementById("position").textContent = Math.round(window.scrollY); 
+    }
+
+    const throttledScroll = throttle(updateScrollPosition, 200);
+    window.addEventListener("scroll", throttledScroll);
+
+
+  </script>
+</body>
+</html>
+
+Question	Debounce	Throttle
+When does work run?	After events stay quiet for N ms	At controlled intervals while events continue
+What state is emphasized?	Final settled state	Periodic intermediate state
+Search input	Usually a good fit	Usually unnecessary intermediate searches
+Infinite-scroll position checks	May wait too long	Can check periodically
+Resize	Good for final recalculation	Useful for live periodic updates
+Rule of thumb: if only the final state matters, debounce. If useful updates are needed during the continuous action, throttle.
+
+Choosing the Right Tool
+Scenario	Preferred starting point	Reason
+Search suggestions	Debounce	Usually only the final query matters
+Auto-save after editing pauses	Debounce	Save after a quiet period
+Periodic analytics during scroll	Throttle	Sample activity without handling every event
+Final layout after resize	Debounce	Final dimensions matter
+Live layout during resize	Throttle or ResizeObserver	Updates are needed while changes continue
+Load content near the viewport	IntersectionObserver	Observe visibility instead of repeatedly calculating positions
+IntersectionObserver lets the browser notify us when an element enters or leaves the viewport (or another observed area), instead of us continuously checking its position during scroll events. It is commonly used for lazy loading content, infinite scrolling, triggering animations, or tracking when an element becomes visible.
