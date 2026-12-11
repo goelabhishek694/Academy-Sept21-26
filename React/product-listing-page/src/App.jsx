@@ -39,7 +39,12 @@ function App() {
         {products.map(product => {
           return <ProductCard key={product.id} product={product} />
         })}
+        {/* [<ProductCard key={products[0].id} product={products[0]} />, <ProductCard key={products[1].id} product={products[1]} />, <ProductCard key={products[2].id} product={products[2]} />, <ProductCard key={products[3].id} product={products[3]} />] */}
       </div>
+      {/* <div>
+        {["hello", "world"].map(str => <h1>{str}</h1>)}
+        {[<h1>hello</h1>, <h1>world</h1>]}
+      </div> */}
     </div>
   )
 }
