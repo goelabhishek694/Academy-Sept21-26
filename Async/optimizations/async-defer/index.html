@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parser Blocking Demo</title>
+  <!-- <script src="./app.js" async></script>
+  <script src="./app1.js" async></script>
+  <script src="./app2.js" async></script> -->
+  <!-- <script>
+    const start = Date.now();
+    while (Date.now() - start < 3000) {
+      // Intentionally occupy the JavaScript main thread for 3 seconds.
+    }
+    console.log("Blocking script finished");
+  </script> -->
+</head>
+<body>
+  <h1>Welcome to My Website</h1>
+  <p>The parser could not reach this content until the script finished.</p>
+  <script src="./app.js"></script>
+</body>
+</html>
