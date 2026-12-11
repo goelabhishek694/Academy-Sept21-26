@@ -1,5 +1,6 @@
 import './App.css'
-import ProductCard from './components/ProductCard'
+import ProductList from './components/ProductList';
+import Section from './components/Section';
 
 function App() {
   const products = [
@@ -33,19 +34,27 @@ function App() {
     },
   ];
   return (
-    <div>
+    <>
       <h1>Our Products</h1>
-      <div style={{display:"flex", flexWrap:"wrap", gap:"16px"}}>
-        {products.map(product => {
-          return <ProductCard key={product.id} product={product} />
-        })}
-        {/* [<ProductCard key={products[0].id} product={products[0]} />, <ProductCard key={products[1].id} product={products[1]} />, <ProductCard key={products[2].id} product={products[2]} />, <ProductCard key={products[3].id} product={products[3]} />] */}
-      </div>
-      {/* <div>
-        {["hello", "world"].map(str => <h1>{str}</h1>)}
-        {[<h1>hello</h1>, <h1>world</h1>]}
-      </div> */}
-    </div>
+      <input 
+      type="search"
+      placeholder='Search Products...'
+      style={{
+        padding:"10px",
+        fontSize: "16px",
+        width: "40vw",
+        marginBottom: "20px"
+      }}
+      />
+      <Section title="Featured Items">
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
+          <ProductList products={products} />
+        </div>
+      </Section>
+      <Section title="About Us">
+        <p>We sell the best tech accessories at affordable prices.</p>
+      </Section>
+    </>
   )
 }
 
@@ -60,3 +69,8 @@ function App() {
 // }
 
 export default App
+
+
+//respond when input chnages  -> event lsitener
+//latest text should be remebered -> state
+// re-render the products

@@ -1,7 +1,7 @@
 import React from 'react'
 
-function ProductCard({product}) {
-    const {name, image, category, price} = product;
+function ProductCard(props) {
+    const {name, image, category, price} = props;
     // console.log(props);
     
 
