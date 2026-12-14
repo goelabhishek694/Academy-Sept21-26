@@ -2,11 +2,16 @@ import { useState } from 'react';
 import './App.css'
 import ProductList from './components/ProductList';
 import Section from './components/Section';
+import OrderForm from './components/OrderForm';
 
 function App() {
 
   const [searchTerm, setSearchTerm] = useState("");
+  const [cartCount, setCartCount] = useState(0);
 
+  function handleAddToCart(quantity){
+    setCartCount(cartCount+quantity);
+  }
   const products = [
     {
       id: 1,
@@ -50,7 +55,11 @@ function App() {
 
   return (
     <>
+    <div style={{display:"flex", justifyContent:"space-between", alignItems:"center"}}>
       <h1>Our Products</h1>
+      <h2>Cart: {cartCount}</h2>
+
+    </div>
       <input 
       type="search"
       placeholder='Search Products...'
@@ -64,12 +73,13 @@ function App() {
       />
       <Section title="Featured Items">
         <div style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
-          <ProductList products={filteredProducts} />
+          <ProductList products={filteredProducts} onAddToCart={handleAddToCart}/>
         </div>
       </Section>
       <Section title="About Us">
         <p>We sell the best tech accessories at affordable prices.</p>
       </Section>
+      <OrderForm/>
     </>
   )
 }

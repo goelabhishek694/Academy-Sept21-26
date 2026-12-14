@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
 import ProductCard from './ProductCard'
 
-function ProductList({products}) {
-  const [count, setCount] = useState(0);
+function ProductList({products, onAddToCart}) {
+  // const [count, setCount] = useState(0);
 
   // function handleIncrement(){
   //   setCount(function(prev){
@@ -21,7 +21,7 @@ function ProductList({products}) {
 
   return (
     <>
-      {products.map(product => <ProductCard key={product.id} {...product}/>)}
+      {products.map(product => <ProductCard key={product.id} {...product} onAddToCart={onAddToCart} />)}
       
     </>
   )

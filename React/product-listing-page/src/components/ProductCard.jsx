@@ -1,31 +1,35 @@
 import React, { useState } from 'react'
 
 function ProductCard(props) {
-    const {name, image, category, price} = props;
-    const [isFavourite, setIsFavourite] = useState(false);
-    const [quantity, setQuantity] = useState(0);
-    // console.log(props);
+  const { name, image, category, price, onAddToCart } = props;
+  const [isFavourite, setIsFavourite] = useState(false);
+  const [quantity, setQuantity] = useState(0);
+  // console.log(props);
 
-    function handleFavourite(){
-      
-      setIsFavourite(!isFavourite)
-    }
+  function handleFavourite() {
 
-    function handleDecrement(){
-      if(quantity==0) return;
-      setQuantity(quantity-1);
-    }
-    function handleIncrement(){
-      setQuantity(quantity+1);
-    }
-    
+    setIsFavourite(!isFavourite)
+  }
+
+  function handleDecrement() {
+    if (quantity == 0) return;
+    setQuantity(quantity - 1);
+  }
+  function handleIncrement() {
+    setQuantity(quantity + 1);
+  }
+
+  function handleATC(){
+    onAddToCart(quantity);
+  }
+
 
   return (
-    <div style={{border:"1px solid #ccc", padding: "16px", borderRadius: "10px", width: "250px"}}>
-      <img src={image} alt = {name} style={{width:"100%"}}/>
-      <div style={{display:"flex", alignItems:"center", justifyContent:"space-between"}}>
-      <h2>{name}</h2>
-      <button onClick={handleFavourite}>{isFavourite ? "❤️" : "♡"}</button>
+    <div style={{ border: "1px solid #ccc", padding: "16px", borderRadius: "10px", width: "250px" }}>
+      <img src={image} alt={name} style={{ width: "100%" }} />
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <h2>{name}</h2>
+        <button onClick={handleFavourite}>{isFavourite ? "❤️" : "♡"}</button>
       </div>
       <p>Category: {category}</p>
       <p>Price: ₹{price}</p>
@@ -34,6 +38,7 @@ function ProductCard(props) {
         <span>{quantity}</span>
         <button onClick={handleIncrement}>+</button>
       </div>
+      <button style={{ marginTop: "10px", padding: "8px 16px", backgroundColor: "#4CAF50", color: "white", border: "none", borderRadius: "4px", cursor: "pointer", width: "100%" }} onClick={handleATC}>Add To Cart</button>
     </div>
   )
 }
