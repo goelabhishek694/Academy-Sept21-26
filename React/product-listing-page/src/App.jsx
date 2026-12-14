@@ -1,8 +1,12 @@
+import { useState } from 'react';
 import './App.css'
 import ProductList from './components/ProductList';
 import Section from './components/Section';
 
 function App() {
+
+  const [searchTerm, setSearchTerm] = useState("");
+
   const products = [
     {
       id: 1,
@@ -33,12 +37,24 @@ function App() {
       image: "https://m.media-amazon.com/images/I/51tmSHBx7PL._SY300_SX300_QL70_FMwebp_.jpg",
     },
   ];
+
+  function handleSearch(e){
+    const nextSearchTerm = e.target.value
+    setSearchTerm(nextSearchTerm);
+    // The log shows the value from the currently running render, not the value requested for the next render. 
+    console.log("Typed value: ", nextSearchTerm);
+    // foo(nextSearchTerm)
+  }
+// Mouse -> mouse . MOuse -> mouse MOUSE -> mouse
+  const filteredProducts = products.filter(product => product.name.toLowerCase().includes(searchTerm.toLowerCase()));
+
   return (
     <>
       <h1>Our Products</h1>
       <input 
       type="search"
       placeholder='Search Products...'
+      onChange={handleSearch}
       style={{
         padding:"10px",
         fontSize: "16px",
@@ -48,7 +64,7 @@ function App() {
       />
       <Section title="Featured Items">
         <div style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
-          <ProductList products={products} />
+          <ProductList products={filteredProducts} />
         </div>
       </Section>
       <Section title="About Us">
@@ -74,3 +90,11 @@ export default App
 //respond when input chnages  -> event lsitener
 //latest text should be remebered -> state
 // re-render the products
+
+
+// From State Update to Screen Update
+// Trigger: setSearchTerm("mouse") requests an update.
+// Render: React calls the component again to calculate the next UI.
+// Reconciliation: React compares the new UI tree(vdom2) with the previous UI tree(vdom1) and determines what changed.
+// Commit: React applies the required changes to the DOM.
+// Browser paint: The browser displays the updated result.
