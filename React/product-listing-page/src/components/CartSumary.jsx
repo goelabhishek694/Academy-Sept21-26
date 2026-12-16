@@ -1,7 +1,7 @@
 import React from 'react'
 
 function CartSumary({cartItems}) {
-    
+
     const total = cartItems.reduce((acc, currVal)=> {
         const itemTotal = currVal.price * currVal.quantity;
         return acc + itemTotal
@@ -15,7 +15,7 @@ function CartSumary({cartItems}) {
             cartItems.map((item,idx)=>{
                 return (
                     <li key={idx}>
-                        {item.name} X {item.quantity} - Rs. {item.price * item.quantity}
+                        {item.title} X {item.quantity} - Rs. {item.price * item.quantity}
                     </li>
                 )
             })

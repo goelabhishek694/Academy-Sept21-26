@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 
 function ProductCard(props) {
-  const { name, image, category, price, onAddToCart } = props;
+  const { title, image, category, price, onAddToCart } = props;
   const [isFavourite, setIsFavourite] = useState(false);
   const [quantity, setQuantity] = useState(0);
   // console.log(props);
@@ -24,16 +24,16 @@ function ProductCard(props) {
       alert("please select atleast 1 item");
       return;
     }
-    onAddToCart(quantity, {name, price});
+    onAddToCart(quantity, {title, price});
     setQuantity(0);
   }
 
 
   return (
     <div style={{ border: "1px solid #ccc", padding: "16px", borderRadius: "10px", width: "250px" }}>
-      <img src={image} alt={name} style={{ width: "100%" }} />
+      <img src={image} alt={title} style={{ width: "100%" }} />
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <h2>{name}</h2>
+        <h2>{title}</h2>
         <button onClick={handleFavourite}>{isFavourite ? "❤️" : "♡"}</button>
       </div>
       <p>Category: {category}</p>
