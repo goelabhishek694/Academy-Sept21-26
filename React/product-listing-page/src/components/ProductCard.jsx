@@ -20,7 +20,12 @@ function ProductCard(props) {
   }
 
   function handleATC(){
-    onAddToCart(quantity);
+    if(quantity ==0){
+      alert("please select atleast 1 item");
+      return;
+    }
+    onAddToCart(quantity, {name, price});
+    setQuantity(0);
   }
 
 

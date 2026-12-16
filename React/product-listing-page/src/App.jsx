@@ -3,15 +3,21 @@ import './App.css'
 import ProductList from './components/ProductList';
 import Section from './components/Section';
 import OrderForm from './components/OrderForm';
+import CartSumary from './components/CartSumary';
 
 function App() {
 
   const [searchTerm, setSearchTerm] = useState("");
-  const [cartCount, setCartCount] = useState(0);
+  const [cartItems, setCartItems] = useState([]);
 
-  function handleAddToCart(quantity){
-    setCartCount(cartCount+quantity);
+  function handleAddToCart(quantity, product){
+    //hw -> check for duplicate entries. if yes , update the existing product's quantity .
+    const updatedCart = [...cartItems, {quantity, price: product.price, name: product.name}];
+    console.log(updatedCart);
+    
+    setCartItems(updatedCart);
   }
+
   const products = [
     {
       id: 1,
@@ -52,7 +58,9 @@ function App() {
   }
 // Mouse -> mouse . MOuse -> mouse MOUSE -> mouse
   const filteredProducts = products.filter(product => product.name.toLowerCase().includes(searchTerm.toLowerCase()));
-
+  const cartCount = cartItems.reduce((acc, currVal) => {
+    return acc + currVal.quantity;
+  },0)
   return (
     <>
     <div style={{display:"flex", justifyContent:"space-between", alignItems:"center"}}>
@@ -80,6 +88,7 @@ function App() {
         <p>We sell the best tech accessories at affordable prices.</p>
       </Section>
       <OrderForm/>
+      <CartSumary cartItems={cartItems}/>
     </>
   )
 }
