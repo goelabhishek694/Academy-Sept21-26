@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "/Users/dbbindal/Academy-Sept21-26/imdb-clone",
+  "configFile": null,
+  "mode": "development",
+  "pid": 36172,
+  "startTime": "darwin:Fri Dec 18 15:53:16 2026",
+  "urls": {
+    "local": [
+      "http://localhost:5173/"
+    ],
+    "network": []
+  }
+}
