@@ -23,7 +23,7 @@ function Banner() {
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
       <div className="relative z-10 p-8 max-w-2xl">
         <h1 className="text-white text-4xl font-bold mb-2">{movie.title}</h1>
-        <p className="text-gray-300 text-sm line-clamp-3">{movie.overview}</p>
+        <p className="text-gray-300 text-sm line-clamp-3">{movie.overview}erggfvhwevhvcbedsgvcgdsvchdsvbchdbfvhbsdfhvcgsdfvcgesdfgvcgedsfgcvhgdszfvcgh vdafgvc geavfdsgucvgudsvguc dsgfcvx guvdsfhgcxb s</p>
         <div className="flex items-center gap-4 mt-3">
           <span className="text-yellow-400 font-bold">
             {movie.vote_average.toFixed(1)}
