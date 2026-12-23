@@ -13,7 +13,7 @@ function Movies() {
   const [totalPages, setTotalPages] = useState(1);
 
   useEffect(() => {
-    let canceled = false;
+    let cancelled = false;
     async function fetchMovies() {
       try {
         setLoading(true);
@@ -23,23 +23,23 @@ function Movies() {
           : await movieService.getPopular(currentPage);
           console.log(result);
           
-        if (!canceled) {
+        if (!cancelled) {
           setMovies(result.results);
           setTotalPages(Math.min(result.total_pages,500));
         }
       } catch (err) {
-        if (!canceled) {
+        if (!cancelled) {
           setError(err.message)
         }
       } finally {
-        if (!canceled) {
+        if (!cancelled) {
           setLoading(false);
         }
       }
     }
     fetchMovies();
     return () => {
-      canceled = true;
+      cancelled = true;
     }
   }, [currentPage, search])
 
@@ -69,7 +69,7 @@ function Movies() {
         />
       </div>
       {/* heading */}
-      <h2 className=' text-3xl font-bold text-center mb-8'>{search.trim() ? `Results for ${search}` : "Popular Movies"}</h2>
+      <h2 className=' text-gray-900 text-3xl font-bold text-center mb-8'>{search.trim() ? `Results for ${search}` : "Popular Movies"}</h2>
       {error && <ErrorMessage message={error} />}
       {loading
         ? (<Loader />)
@@ -86,7 +86,7 @@ function Movies() {
             >
               Previous
             </button>
-            <span className="text-white text-lg">
+            <span className="text-gray-900 text-lg">
               Page{" "}
               <span className="text-yellow-400 font-bold">{currentPage}</span>{" "}
               of{" "}

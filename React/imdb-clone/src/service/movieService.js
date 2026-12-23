@@ -11,7 +11,7 @@ const movieService = {
         return api.get("/search/movie", {params: {query, page}})
     },
     getById(movie_id){
-        return api.get(`/movie/${movie_id}`, {params: {page}})
+        return api.get(`/movie/${movie_id}`)
     }  
 }
 
