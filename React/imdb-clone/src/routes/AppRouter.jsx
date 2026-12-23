@@ -4,19 +4,22 @@ import { Routes, Route } from "react-router-dom"
 // import WatchListPage from '../features/watchlist/WatchListPage'
 // import MovieDetailPage from '../features/movie-detail/MovieDetailPage'
 import Loader from '../components/ui/Loader'
+import RootLayout from '../components/layouts/RootLayout'
 const HomePage = lazy(() => import("../features/home/HomePage"))
 const MovieDetailPage = lazy(() => import("../features/movie-detail/MovieDetailPage"))
 const WatchListPage = lazy(() => import("../features/watchlist/WatchListPage"))
 
-function AppRouter() {
+function AppRouter({addToWatchlist, removeFromWatchlist, isInWatchlist, watchlist }) {
     return (
         <div>
             <Suspense fallback = {<Loader fullscreen/>}>
                 <Routes>
-                    <Route element={<HomePage />} path="/"></Route>
-                    <Route element={<WatchListPage />} path="/watchlist"></Route>
+                    <Route element= {<RootLayout/>}>
+                    <Route element={<HomePage addToWatchlist={addToWatchlist} removeFromWatchlist = {removeFromWatchlist} isInWatchlist = {isInWatchlist}/>} path="/"></Route>
+                    <Route element={<WatchListPage addToWatchlist={addToWatchlist} removeFromWatchlist = {removeFromWatchlist} isInWatchlist = {isInWatchlist} watchlist={watchlist}/>} path="/watchlist"></Route>
                     <Route element={<MovieDetailPage />} path="/movie/:id"></Route>
                     <Route element={<NotFound />} path="/*"></Route>
+                    </Route>
                 </Routes>
             </Suspense>
         </div>
